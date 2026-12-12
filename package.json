@@ -9,8 +9,5 @@
   "engines": {
     "node": ">=18"
   },
-  "private": true,
-  "dependencies": {
-    "jsdom": "^31.2.0"
-  }
+  "private": true
 }
