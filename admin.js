@@ -80,7 +80,14 @@ async function api(path, options) {
         logout();
         throw new Error('انتهت الجلسة، سجل الدخول مرة أخرى');
     }
-    if (!res.ok) throw new Error(data.error || 'فشل الطلب (' + res.status + ')');
+    if (!res.ok) {
+        const msg = data.code === 'READ_ONLY'
+            ? 'التخزين السحابي غير مفعّل على هذه الاستضافة — فعّل Vercel KV (Marketplace ← Upstash) أو استخدم التصدير من الإعدادات'
+            : (data.error || 'فشل الطلب (' + res.status + ')');
+        const err = new Error(msg);
+        err.code = data.code;
+        throw err;
+    }
     return data;
 }
 
@@ -1144,6 +1151,19 @@ async function renderSettings() {
             <div style="margin-top:20px">
                 <button class="btn btn-primary" id="save-password-btn"><i class="fas fa-floppy-disk"></i> تغيير كلمة المرور</button>
             </div>
+        </div>
+
+        <div class="card">
+            <h2 class="card-title"><i class="fas fa-database"></i> التخزين والنسخ الاحتياطي</h2>
+            <p class="card-sub">وضع التخزين الحالي: <span id="storage-mode">—</span></p>
+            <div class="quick-actions">
+                <button id="export-btn" class="btn btn-ghost"><i class="fas fa-download"></i> تصدير نسخة احتياطية (JSON)</button>
+                <label class="btn btn-ghost" style="cursor:pointer">
+                    <i class="fas fa-upload"></i> استيراد نسخة احتياطية
+                    <input id="import-file" type="file" accept="application/json" style="display:none">
+                </label>
+            </div>
+            <div class="hint">التصدير يحفظ كل بيانات المتجر (منتجات، محتوى، رسائل، إعدادات). الاستيراد يستبدل البيانات الحالية بالملف المختار — مفيد للنسخ الاحتياطي وللانتقال بين الاستضافات.</div>
         </div>`;
 
     $('#save-settings-btn').addEventListener('click', async () => {
@@ -1184,6 +1204,61 @@ async function renderSettings() {
             $('#pw-current').value = '';
             $('#pw-new').value = '';
             $('#pw-confirm').value = '';
+        } catch (err) {
+            toast(err.message, 'error');
+        } finally {
+            setSaving(false);
+        }
+    });
+
+    // وضع التخزين + النسخ الاحتياطي
+    const storageEl = document.getElementById('storage-mode');
+    if (storageEl) {
+        const storage = (state.db && state.db.storage) || 'file';
+        const labels = {
+            kv: ['سحابي (Vercel KV)', 'badge-green'],
+            file: ['ملف محلي (data/db.json)', 'badge-blue'],
+            readonly: ['للقراءة فقط — بدون تخزين دائم', 'badge-amber']
+        };
+        const l = labels[storage] || labels.file;
+        storageEl.innerHTML = '<span class="badge ' + l[1] + '">' + l[0] + '</span>';
+        if (storage === 'readonly') {
+            storageEl.innerHTML += '<div class="hint" style="margin-top:8px">فعّل Vercel KV من إعدادات المشروع (Marketplace ← Upstash) لحفظ التعديلات بشكل دائم على الاستضافة.</div>';
+        }
+    }
+
+    const exportBtn = document.getElementById('export-btn');
+    if (exportBtn) exportBtn.addEventListener('click', async () => {
+        try {
+            setSaving(true);
+            const res = await fetch('/api/admin/export', { headers: { 'Authorization': 'Bearer ' + token } });
+            const data = await res.json();
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'sensor-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+            a.click();
+            URL.revokeObjectURL(a.href);
+            toast('تم تصدير النسخة الاحتياطية');
+        } catch (err) {
+            toast(err.message, 'error');
+        } finally {
+            setSaving(false);
+        }
+    });
+
+    const importFile = document.getElementById('import-file');
+    if (importFile) importFile.addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        if (!confirm('سيتم استبدال كل بيانات المتجر (منتجات، محتوى، رسائل، إعدادات) بمحتوى الملف. هل تريد المتابعة؟')) return;
+        try {
+            setSaving(true);
+            const text = await file.text();
+            await api('/api/admin/import', { method: 'POST', body: JSON.parse(text) });
+            toast('تم استيراد النسخة الاحتياطية بنجاح');
+            await loadState();
+            renderSettings();
         } catch (err) {
             toast(err.message, 'error');
         } finally {

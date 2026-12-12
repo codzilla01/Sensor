@@ -781,6 +781,161 @@
             transform: none;
         }
 
+        /* ============ تحسينات UX/UI ============ */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            right: 0;
+            height: 3px;
+            width: 0;
+            background: linear-gradient(90deg, #06b6d4, #2563eb);
+            z-index: 60;
+            transition: width 0.1s linear;
+        }
+
+        #main-nav {
+            transition: box-shadow 0.3s ease;
+        }
+
+        #main-nav.scrolled {
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+        }
+
+        .nav-link.active {
+            color: #2563eb;
+        }
+
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 22px;
+            z-index: 5;
+            animation: bounceDown 1.8s infinite;
+        }
+
+        .hero-scroll:hover { color: white; }
+
+        @keyframes bounceDown {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.22);
+            transform: translateY(-2px);
+        }
+
+        #back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0052D4, #4364F7);
+            color: white;
+            border: none;
+            font-size: 19px;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(14px);
+            transition: all 0.3s ease;
+        }
+
+        #back-to-top.show {
+            opacity: 1;
+            pointer-events: all;
+            transform: none;
+        }
+
+        #back-to-top:hover { transform: translateY(-3px); }
+
+        .site-toast {
+            position: fixed;
+            top: 86px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-12px);
+            background: #0f172a;
+            color: white;
+            padding: 13px 22px;
+            border-radius: 12px;
+            font-size: 14.5px;
+            font-weight: 600;
+            z-index: 3000;
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            max-width: 92vw;
+        }
+
+        .site-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .site-toast.error { background: #b91c1c; }
+        .site-toast.success { background: #047857; }
+
+        .reveal:nth-child(2) { transition-delay: 0.08s; }
+        .reveal:nth-child(3) { transition-delay: 0.16s; }
+        .reveal:nth-child(4) { transition-delay: 0.24s; }
+        .reveal:nth-child(5) { transition-delay: 0.32s; }
+        .reveal:nth-child(6) { transition-delay: 0.4s; }
+
+        :focus-visible {
+            outline: 3px solid rgba(37, 99, 235, 0.55);
+            outline-offset: 2px;
+            border-radius: 6px;
+        }
+
+        .whatsapp-float::after {
+            content: attr(data-label);
+            position: absolute;
+            inset-inline-start: calc(100% + 14px);
+            top: 50%;
+            transform: translateY(-50%);
+            background: #0f172a;
+            color: white;
+            padding: 7px 13px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .whatsapp-float:hover::after { opacity: 1; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
         /* ============ Responsive ============ */
         @media (max-width: 768px) {
             .door-realistic-frame {
@@ -799,6 +954,9 @@
 </head>
 <body class="text-gray-800 antialiased">
     
+    <!-- شريط تقدم القراءة -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
     <!-- شريط التحميل -->
     <div id="page-loader"></div>
     
@@ -806,7 +964,7 @@
     <a href="#main-content" class="skip-link">تخطي إلى المحتوى الرئيسي</a>
 
     <!-- ============ Navigation ============ -->
-    <nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-200/50" role="navigation" aria-label="القائمة الرئيسية">
+    <nav id="main-nav" class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-200/50" role="navigation" aria-label="القائمة الرئيسية">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16 md:h-20">
                 <!-- الشعار -->
@@ -902,6 +1060,9 @@
                             <a href="https://www.facebook.com/SensorsAutoDoors" target="_blank" rel="noopener noreferrer" class="bg-blue-500 hover:bg-blue-600 text-white px-8 py-4 rounded-full font-bold text-lg shadow-xl flex items-center gap-2 transition-all" data-i18n="hero_facebook" aria-label="تابعنا على فيسبوك">
                                 <i class="fab fa-facebook text-2xl" aria-hidden="true"></i> فيسبوك
                             </a>
+                            <a href="#products" class="btn-glass px-8 py-4 rounded-full font-bold text-lg flex items-center gap-2" data-i18n="hero_products_cta" aria-label="استعرض المنتجات">
+                                <i class="fas fa-box-open text-xl" aria-hidden="true"></i> استعرض المنتجات
+                            </a>
                         </div>
                         <div class="mt-8 flex items-center justify-center md:justify-start gap-4 text-sm text-gray-300">
                             <span data-i18n="hero_support1"><i class="fas fa-clock mr-1" aria-hidden="true"></i> 24/7 دعم</span>
@@ -914,6 +1075,7 @@
                     </div>
                 </div>
             </div>
+            <a href="#about" class="hero-scroll" aria-label="انزل إلى الأسفل"><i class="fas fa-chevron-down"></i></a>
         </section>
 
         <!-- ============ About Section ============ -->
@@ -1420,8 +1582,13 @@
         </div>
     </footer>
 
+    <!-- ============ Back to Top ============ -->
+    <button id="back-to-top" aria-label="العودة إلى أعلى الصفحة">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
     <!-- ============ WhatsApp Floating Button ============ -->
-    <a href="https://wa.me/201000046215" target="_blank" rel="noopener noreferrer" id="whatsapp-float" class="whatsapp-float" data-i18n-title="whatsapp_float_title" title="تواصل عبر واتساب" aria-label="تواصل عبر واتساب">
+    <a href="https://wa.me/201000046215" target="_blank" rel="noopener noreferrer" id="whatsapp-float" class="whatsapp-float" data-label="تواصل عبر واتساب" data-i18n-title="whatsapp_float_title" title="تواصل عبر واتساب" aria-label="تواصل عبر واتساب">
         <i class="fab fa-whatsapp" aria-hidden="true"></i>
     </a>
 
@@ -1569,6 +1736,7 @@
                     footer_copyright: "© 2026 شركة سينسور الأندلس للأبواب الفتوسيل الأوتوماتيك. جميع الحقوق محفوظة.",
                     whatsapp_float_title: "تواصل عبر واتساب",
                     nav_products: "المنتجات",
+                    hero_products_cta: '<i class="fas fa-box-open text-xl"></i> استعرض المنتجات',
                     products_title: "كتالوج المنتجات",
                     products_heading: "معرض منتجات سينسور",
                     products_desc: "استعرض تشكيلة موديلات سينسور من الأبواب الأوتوماتيكية والحساسات وقطع الغيار — مواصفات كاملة، عرض سعر سريع عبر واتساب، ومقارنة بين الموديلات.",
@@ -1716,6 +1884,7 @@
                     footer_copyright: "© 2026 Sensor Al-Andalos Automatic Doors. All rights reserved.",
                     whatsapp_float_title: "Contact via WhatsApp",
                     nav_products: "Products",
+                    hero_products_cta: '<i class="fas fa-box-open text-xl"></i> Browse Products',
                     products_title: "Product Catalog",
                     products_heading: "Sensor Product Showroom",
                     products_desc: "Browse Sensor's range of automatic doors, sensors and spare parts — full specs, quick WhatsApp quotes and side-by-side model comparison.",
@@ -1997,7 +2166,7 @@
                             '<div class="mb-3">' +
                                 '<span class="font-bold text-blue-700"><i class="fas fa-tag" aria-hidden="true"></i> ' + esc(T('products_quote_note')) + '</span>' +
                             '</div>' +
-                            '<div class="flex gap-2">' +
+                            '<div class="flex flex-wrap gap-2">' +
                                 '<button data-action="quickview" data-id="' + p.id + '" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold py-2.5 rounded-xl transition">' +
                                     '<i class="fas fa-eye" aria-hidden="true"></i> ' + esc(T('products_details')) +
                                 '</button>' +
@@ -2127,7 +2296,7 @@
                     compareIds = compareIds.filter(x => x !== id);
                 } else {
                     if (compareIds.length >= 3) {
-                        alert(T('products_compare_max'));
+                        siteToast(T('products_compare_max'), 'error');
                         return;
                     }
                     compareIds.push(id);
@@ -2229,7 +2398,7 @@
 
             function openCompare() {
                 if (compareIds.length < 2) {
-                    alert(T('products_compare_hint'));
+                    siteToast(T('products_compare_hint'), 'error');
                     return;
                 }
                 fillCompare();
@@ -2359,7 +2528,7 @@
                     const safe = (str) => String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
                     const parts = String(name).trim().split(/\s+/);
                     const initials = (parts[0] ? parts[0][0] : '') + (parts[1] ? parts[1][0] : '');
-                    return '<div class="testimonial-card">' +
+                    return '<div class="testimonial-card reveal">' +
                         '<div class="stars mb-3">' + starsHtml + '</div>' +
                         '<p class="text-gray-600 mb-4">"' + safe(text) + '"</p>' +
                         '<div class="flex items-center gap-3">' +
@@ -2426,6 +2595,68 @@
                 } catch (e) { /* الاحتفاظ بالبيانات الافتراضية */ }
             }
 
+            // ============ تحسينات UX/UI ============
+            function siteToast(message, type) {
+                const el = document.createElement('div');
+                el.className = 'site-toast ' + (type || 'success');
+                el.setAttribute('role', 'status');
+                el.innerHTML = '<i class="fas ' + (type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check') + '"></i> ' + message;
+                document.body.appendChild(el);
+                requestAnimationFrame(() => el.classList.add('show'));
+                setTimeout(() => {
+                    el.classList.remove('show');
+                    setTimeout(() => el.remove(), 350);
+                }, 3200);
+            }
+
+            function initUiEnhancements() {
+                const nav = document.getElementById('main-nav');
+                const progress = document.getElementById('scroll-progress');
+                const backToTop = document.getElementById('back-to-top');
+
+                function onScroll() {
+                    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                    const height = document.documentElement.scrollHeight - window.innerHeight;
+                    if (progress) progress.style.width = (height > 0 ? (scrollTop / height) * 100 : 0) + '%';
+                    if (nav) nav.classList.toggle('scrolled', scrollTop > 30);
+                    if (backToTop) backToTop.classList.toggle('show', scrollTop > 600);
+                }
+                window.addEventListener('scroll', onScroll, { passive: true });
+                onScroll();
+
+                if (backToTop) backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+                // تأثير الظهور التدريجي للأقسام
+                document.querySelectorAll('.service-card, #supply .grid > div, #testimonials-grid > div, #about .text-center, #services .text-center, #products .text-center, #gallery .text-center, #supply .text-center, #testimonials .text-center').forEach(el => {
+                    el.classList.add('reveal');
+                });
+
+                // تمييز الرابط النشط حسب القسم الظاهر
+                if ('IntersectionObserver' in window) {
+                    const sectionLinks = {};
+                    document.querySelectorAll('#nav-links-desktop a[href^="#"], #mobile-menu a[href^="#"]').forEach(a => {
+                        const id = a.getAttribute('href').slice(1);
+                        if (!id) return;
+                        if (!sectionLinks[id]) sectionLinks[id] = [];
+                        sectionLinks[id].push(a);
+                    });
+                    const spy = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            const links = sectionLinks[entry.target.id] || [];
+                            links.forEach(l => {
+                                l.classList.toggle('active', entry.isIntersecting);
+                                if (entry.isIntersecting) l.setAttribute('aria-current', 'true');
+                                else l.removeAttribute('aria-current');
+                            });
+                        });
+                    }, { rootMargin: '-35% 0px -55% 0px' });
+                    document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
+                }
+            }
+
+            initUiEnhancements();
+            observeReveals();
+
             // ============ تطبيق اللغة ============
             function applyLanguage(lang) {
                 currentLang = lang;
@@ -2484,6 +2715,7 @@
                 if (whatsappFloat) {
                     whatsappFloat.style.left = lang === 'ar' ? '30px' : 'auto';
                     whatsappFloat.style.right = lang === 'en' ? '30px' : 'auto';
+                    whatsappFloat.dataset.label = lang === 'ar' ? 'تواصل عبر واتساب' : 'Chat on WhatsApp';
                 }
 
                 renderProductsUI();
@@ -2652,7 +2884,7 @@
                 const message = document.getElementById('message').value.trim();
                 
                 if (!name || !phone) {
-                    alert(currentLang === 'ar' ? 'الرجاء إدخال الاسم ورقم الجوال على الأقل' : 'Please enter at least your name and phone number');
+                    siteToast(currentLang === 'ar' ? 'الرجاء إدخال الاسم ورقم الجوال على الأقل' : 'Please enter at least your name and phone number', 'error');
                     return;
                 }
                 
