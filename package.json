@@ -1,0 +1,13 @@
+{
+  "name": "sensor-store",
+  "version": "1.0.0",
+  "description": "Sensor Al-Andalos automatic doors — website + store admin dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "private": true
+}

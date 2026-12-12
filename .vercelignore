@@ -1,0 +1,8 @@
+.testing/
+.git/
+node_modules/
+uploads/
+data/db.json
+data/db.json.tmp
+*.log
+server.js
