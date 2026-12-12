@@ -108,6 +108,9 @@ function forbidden(res) {
 const server = http.createServer(async (req, res) => {
     const url = req.url || '/';
     const pathname = url.split('?')[0];
+    const query = {};
+    const qs = url.split('?')[1];
+    if (qs) new URLSearchParams(qs).forEach((v, k) => { query[k] = v; });
 
     try {
         if (pathname.startsWith('/api/')) {
@@ -115,6 +118,7 @@ const server = http.createServer(async (req, res) => {
             const result = await handleApi({
                 method: req.method,
                 pathname,
+                query,
                 body,
                 authHeader: req.headers['authorization'],
                 ip: req.socket.remoteAddress || 'unknown'
