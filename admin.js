@@ -490,7 +490,7 @@ function openProductEditor(id) {
         reader.onload = async () => {
             try {
                 setSaving(true);
-                const data = await api('/api/admin/upload', { method: 'POST', body: { filename: file.name, dataUrl: reader.result } });
+                const data = await api('/api/admin/settings?action=upload', { method: 'POST', body: { filename: file.name, dataUrl: reader.result } });
                 imgInput.value = data.url;
                 $('#p-img-preview').src = data.url;
                 toast('تم رفع الصورة');
@@ -607,7 +607,7 @@ document.addEventListener('click', async (e) => {
     } else if (action === 'delete-message') {
         if (!confirm('هل تريد حذف هذه الرسالة؟')) return;
         try {
-            await api('/api/admin/message?id=' + encodeURIComponent(btn.dataset.id), { method: 'DELETE' });
+            await api('/api/messages?id=' + encodeURIComponent(btn.dataset.id), { method: 'DELETE' });
             toast('تم حذف الرسالة');
             await loadState();
             renderMessages();
@@ -616,7 +616,7 @@ document.addEventListener('click', async (e) => {
         }
     } else if (action === 'mark-read') {
         try {
-            await api('/api/admin/message?id=' + encodeURIComponent(btn.dataset.id), { method: 'PUT', body: { status: 'read' } });
+            await api('/api/messages?id=' + encodeURIComponent(btn.dataset.id), { method: 'PUT', body: { status: 'read' } });
             closeModal();
             await loadState();
             renderMessages();
@@ -979,7 +979,7 @@ function bindTestimonialsEditor() {
 
         try {
             setSaving(true);
-            await api('/api/admin/testimonials', { method: 'PUT', body: { testimonials: items } });
+            await api('/api/admin/content?section=testimonials', { method: 'PUT', body: { testimonials: items } });
             toast('تم حفظ الآراء');
             await loadState();
             drawContentPage();
@@ -1199,7 +1199,7 @@ async function renderSettings() {
         if (next !== confirmPw) { toast('كلمتا المرور غير متطابقتين', 'error'); return; }
         try {
             setSaving(true);
-            await api('/api/admin/password', { method: 'POST', body: { current, next } });
+            await api('/api/admin/settings?action=password', { method: 'POST', body: { current, next } });
             toast('تم تغيير كلمة المرور بنجاح');
             $('#pw-current').value = '';
             $('#pw-new').value = '';
@@ -1231,7 +1231,7 @@ async function renderSettings() {
     if (exportBtn) exportBtn.addEventListener('click', async () => {
         try {
             setSaving(true);
-            const res = await fetch('/api/admin/export', { headers: { 'Authorization': 'Bearer ' + token } });
+            const res = await fetch('/api/admin/state?export=1', { headers: { 'Authorization': 'Bearer ' + token } });
             const data = await res.json();
             const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const a = document.createElement('a');
@@ -1255,7 +1255,7 @@ async function renderSettings() {
         try {
             setSaving(true);
             const text = await file.text();
-            await api('/api/admin/import', { method: 'POST', body: JSON.parse(text) });
+            await api('/api/admin/settings?action=import', { method: 'POST', body: JSON.parse(text) });
             toast('تم استيراد النسخة الاحتياطية بنجاح');
             await loadState();
             renderSettings();
