@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>لوحة التحكم — سينسور</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- ============ شاشة تسجيل الدخول ============ -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-card">
+            <img src="sensor_logo.jpg" alt="سينسور" class="login-logo">
+            <h1 class="login-title">لوحة تحكم سينسور</h1>
+            <p class="login-sub">إدارة المتجر ومحتوى الموقع</p>
+            <form id="login-form">
+                <label for="login-password" class="field-label">كلمة المرور</label>
+                <div class="input-with-icon">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="login-password" class="field" placeholder="أدخل كلمة المرور" autocomplete="current-password" required>
+                </div>
+                <div id="login-error" class="login-error hidden"><i class="fas fa-exclamation-circle"></i> كلمة المرور غير صحيحة</div>
+                <button type="submit" id="login-btn" class="btn btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+                </button>
+            </form>
+            <a href="/" class="login-back"><i class="fas fa-arrow-right"></i> العودة إلى الموقع</a>
+        </div>
+    </div>
+
+    <!-- ============ التطبيق ============ -->
+    <div id="app" class="app hidden">
+        <!-- القائمة الجانبية -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-head">
+                <img src="sensor_logo.jpg" alt="سينسور" class="sidebar-logo">
+                <div>
+                    <div class="sidebar-brand">سينسور</div>
+                    <div class="sidebar-brand-sub">لوحة التحكم</div>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#/overview" class="nav-item" data-page="overview"><i class="fas fa-chart-pie"></i><span>نظرة عامة</span></a>
+                <a href="#/products" class="nav-item" data-page="products"><i class="fas fa-box-open"></i><span>المنتجات</span></a>
+                <a href="#/categories" class="nav-item" data-page="categories"><i class="fas fa-tags"></i><span>الفئات</span></a>
+                <a href="#/content" class="nav-item" data-page="content"><i class="fas fa-pen-to-square"></i><span>محتوى الموقع</span></a>
+                <a href="#/messages" class="nav-item" data-page="messages">
+                    <i class="fas fa-envelope"></i><span>الرسائل</span>
+                    <span id="messages-badge" class="nav-badge hidden">0</span>
+                </a>
+                <a href="#/settings" class="nav-item" data-page="settings"><i class="fas fa-gear"></i><span>الإعدادات</span></a>
+            </nav>
+            <div class="sidebar-foot">
+                <a href="/" target="_blank" rel="noopener" class="nav-item"><i class="fas fa-up-right-from-square"></i><span>عرض الموقع</span></a>
+                <button id="logout-btn" class="nav-item nav-logout"><i class="fas fa-right-from-bracket"></i><span>تسجيل الخروج</span></button>
+            </div>
+        </aside>
+        <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+        <!-- المحتوى -->
+        <div class="main">
+            <header class="topbar">
+                <button id="menu-toggle" class="menu-toggle" aria-label="القائمة"><i class="fas fa-bars"></i></button>
+                <div>
+                    <h1 id="page-title" class="page-title">نظرة عامة</h1>
+                    <p id="page-sub" class="page-sub">ملخص المتجر والنشاط الأخير</p>
+                </div>
+                <div class="topbar-actions">
+                    <span id="save-indicator" class="save-indicator hidden"><i class="fas fa-circle-notch fa-spin"></i> جاري الحفظ...</span>
+                </div>
+            </header>
+            <main id="page-content" class="page-content"></main>
+        </div>
+    </div>
+
+    <!-- النوافذ المنبثقة -->
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+        <div class="modal-card" id="modal-card"></div>
+    </div>
+
+    <!-- التنبيهات -->
+    <div id="toasts" class="toasts"></div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
