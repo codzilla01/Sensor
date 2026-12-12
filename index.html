@@ -525,6 +525,262 @@
             top: 0;
         }
         
+        /* ============ معرض المنتجات ============ */
+        .chip {
+            padding: 8px 18px;
+            border-radius: 9999px;
+            border: 1px solid #e5e7eb;
+            background: white;
+            color: #374151;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .chip:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        .chip.active {
+            background: linear-gradient(135deg, #0052D4, #4364F7);
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid #eef2f7;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 45px rgba(15, 32, 39, 0.16);
+            border-color: #c7d7fe;
+        }
+
+        .product-media {
+            position: relative;
+            height: 230px;
+            overflow: hidden;
+            background: linear-gradient(180deg, #16213e, #0f3460);
+        }
+
+        .product-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-media img {
+            transform: scale(1.08);
+        }
+
+        .mini-door-panel {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50.5%;
+            z-index: 2;
+            background: linear-gradient(135deg, rgba(226, 240, 255, 0.78), rgba(147, 197, 253, 0.38));
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: inset 0 0 25px rgba(255, 255, 255, 0.35);
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.75s ease;
+        }
+
+        .mini-door-panel.mini-left { left: 0; }
+        .mini-door-panel.mini-right { right: 0; }
+
+        .product-card:hover .mini-left {
+            transform: translateX(-94%);
+            opacity: 0.15;
+        }
+
+        .product-card:hover .mini-right {
+            transform: translateX(94%);
+            opacity: 0.15;
+        }
+
+        .product-hint {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            background: rgba(15, 23, 42, 0.75);
+            color: white;
+            font-size: 12px;
+            padding: 5px 14px;
+            border-radius: 9999px;
+            transition: opacity 0.4s ease;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .product-card:hover .product-hint { opacity: 0; }
+
+        .product-badges {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 3;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: flex-end;
+            max-width: 82%;
+        }
+
+        .product-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 11px;
+            border-radius: 9999px;
+        }
+
+        .badge-blue { background: rgba(37, 99, 235, 0.92); color: white; }
+        .badge-green { background: rgba(5, 150, 105, 0.92); color: white; }
+        .badge-amber { background: rgba(217, 119, 6, 0.92); color: white; }
+        .badge-red { background: rgba(220, 38, 38, 0.92); color: white; }
+        .badge-slate { background: rgba(51, 65, 85, 0.92); color: white; }
+
+        .featured-banner {
+            position: relative;
+            border-radius: 22px;
+            overflow: hidden;
+            min-height: 330px;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 55%, #2c5364 100%);
+        }
+
+        .featured-banner .featured-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.45;
+        }
+
+        .featured-banner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, rgba(15, 32, 39, 0.88) 0%, rgba(32, 58, 67, 0.78) 50%, rgba(44, 83, 100, 0.72) 100%);
+        }
+
+        .featured-content {
+            position: relative;
+            z-index: 2;
+            padding: 36px;
+            max-width: 640px;
+        }
+
+        .featured-spec-pill {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #e2e8f0;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            font-size: 13px;
+        }
+
+        .compare-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 1200;
+            background: rgba(15, 23, 42, 0.96);
+            color: white;
+            transform: translateY(110%);
+            transition: transform 0.35s ease;
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .compare-bar.show { transform: translateY(0); }
+
+        body.compare-open .whatsapp-float { bottom: 110px; }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.75);
+            z-index: 1800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-panel {
+            background: white;
+            border-radius: 20px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(24px) scale(0.97);
+            transition: transform 0.3s ease;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
+        }
+
+        .modal-overlay.active .modal-panel {
+            transform: translateY(0) scale(1);
+        }
+
+        .compare-table th, .compare-table td {
+            padding: 12px 16px;
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+            min-width: 130px;
+        }
+
+        .compare-table th {
+            background: #f8fafc;
+        }
+
+        .compare-table td:first-child, .compare-table th:first-child {
+            text-align: start;
+            font-weight: 700;
+            color: #475569;
+            min-width: 110px;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none;
+        }
+
         /* ============ Responsive ============ */
         @media (max-width: 768px) {
             .door-realistic-frame {
@@ -570,6 +826,7 @@
                         <a href="#home" class="nav-link text-gray-700 hover:text-blue-600 font-medium transition" data-i18n="nav_home">الرئيسية</a>
                         <a href="#about" class="nav-link text-gray-700 hover:text-blue-600 font-medium transition" data-i18n="nav_about">من نحن</a>
                         <a href="#services" class="nav-link text-gray-700 hover:text-blue-600 font-medium transition" data-i18n="nav_services">خدماتنا</a>
+                        <a href="#products" class="nav-link text-gray-700 hover:text-blue-600 font-medium transition" data-i18n="nav_products">المنتجات</a>
                         <a href="#gallery" class="nav-link text-gray-700 hover:text-blue-600 font-medium transition" data-i18n="nav_gallery">معرض الأبواب</a>
                         <a href="#supply" class="nav-link text-gray-700 hover:text-blue-600 font-medium transition" data-i18n="nav_supply">التوريدات</a>
                         <a href="#testimonials" class="nav-link text-gray-700 hover:text-blue-600 font-medium transition" data-i18n="nav_testimonials">آراء العملاء</a>
@@ -605,6 +862,7 @@
                     <a href="#home" class="block text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100" data-i18n="nav_home">الرئيسية</a>
                     <a href="#about" class="block text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100" data-i18n="nav_about">من نحن</a>
                     <a href="#services" class="block text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100" data-i18n="nav_services">خدماتنا</a>
+                    <a href="#products" class="block text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100" data-i18n="nav_products">المنتجات</a>
                     <a href="#gallery" class="block text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100" data-i18n="nav_gallery">معرض الأبواب</a>
                     <a href="#supply" class="block text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100" data-i18n="nav_supply">التوريدات</a>
                     <a href="#testimonials" class="block text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100" data-i18n="nav_testimonials">آراء العملاء</a>
@@ -727,6 +985,87 @@
                         </div>
                         <h3 class="text-xl font-bold mb-2" data-i18n="service4_title">قطع غيار</h3>
                         <p class="text-gray-600 text-sm" data-i18n="service4_desc">توفير قطع غيار أصلية لجميع موديلات الأبواب الأوتوماتيكية (فتوسيل وجميع الأنواع).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ Products Showroom ============ -->
+        <section id="products" class="py-16 md:py-20 bg-white" aria-label="معرض المنتجات">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span class="text-blue-600 font-bold text-sm uppercase tracking-widest" data-i18n="products_title">كتالوج المنتجات</span>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2" data-i18n="products_heading">معرض منتجات سينسور</h2>
+                    <p class="text-gray-600 mt-4 max-w-2xl mx-auto" data-i18n="products_desc">استعرض تشكيلة موديلات سينسور من الأبواب الأوتوماتيكية والحساسات وقطع الغيار — مواصفات كاملة، عرض سعر سريع عبر واتساب، ومقارنة بين الموديلات.</p>
+                </div>
+
+                <!-- المنتج المميز -->
+                <div id="products-featured" class="mb-12"></div>
+
+                <!-- شريط الفلاتر والبحث -->
+                <div class="mb-8">
+                    <div id="product-cats" class="flex flex-wrap gap-2 justify-center mb-6"></div>
+                    <div class="flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
+                        <div class="relative flex-1 max-w-md">
+                            <i class="fas fa-search absolute right-4 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true"></i>
+                            <input id="product-search" type="search" data-i18n-placeholder="products_search_placeholder" placeholder="ابحث باسم المنتج أو كود الموديل..."
+                                   class="input-field w-full pr-11 pl-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+                                   aria-label="بحث في المنتجات">
+                        </div>
+                        <div class="flex gap-3">
+                            <select id="product-sector" class="input-field px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition text-gray-700" aria-label="فلترة حسب القطاع">
+                                <option value="all" data-i18n="products_sector_all">كل القطاعات</option>
+                                <option value="hospital" data-i18n="products_sector_hospital">مستشفيات</option>
+                                <option value="mall" data-i18n="products_sector_mall">مولات</option>
+                                <option value="hotel" data-i18n="products_sector_hotel">فنادق</option>
+                            </select>
+                            <select id="product-sort" class="input-field px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition text-gray-700" aria-label="ترتيب المنتجات">
+                                <option value="popular" data-i18n="products_sort_popular">الأكثر طلبًا</option>
+                                <option value="new" data-i18n="products_sort_new">الأحدث</option>
+                                <option value="name" data-i18n="products_sort_name">الاسم</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- شبكة المنتجات -->
+                <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+                <!-- لا توجد نتائج -->
+                <div id="products-empty" class="hidden text-center py-16">
+                    <i class="fas fa-box-open text-5xl text-gray-300 mb-4" aria-hidden="true"></i>
+                    <p class="text-gray-500 text-lg" data-i18n="products_empty">لا توجد منتجات مطابقة للبحث</p>
+                    <button id="products-reset" class="mt-4 btn-primary text-white px-6 py-2.5 rounded-full font-semibold" data-i18n="products_empty_reset">إعادة ضبط الفلاتر</button>
+                </div>
+
+                <!-- شريط الضمانات -->
+                <div class="mt-14 grid sm:grid-cols-3 gap-6">
+                    <div class="flex items-center gap-4 p-5 rounded-2xl bg-gray-50 border border-gray-100">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center text-xl shrink-0" aria-hidden="true">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-800" data-i18n="products_trust1_title">ضمان 36 شهرًا</p>
+                            <p class="text-sm text-gray-600" data-i18n="products_trust1_desc">على جميع الموديلات مع ضمان مكتوب</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-5 rounded-2xl bg-gray-50 border border-gray-100">
+                        <div class="w-12 h-12 bg-green-100 text-green-600 rounded-xl flex items-center justify-center text-xl shrink-0" aria-hidden="true">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-800" data-i18n="products_trust2_title">تركيب وصيانة معتمدة</p>
+                            <p class="text-sm text-gray-600" data-i18n="products_trust2_desc">فريق فني متخصص يركب ويصون جميع الموديلات</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-5 rounded-2xl bg-gray-50 border border-gray-100">
+                        <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center text-xl shrink-0" aria-hidden="true">
+                            <i class="fas fa-warehouse"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-800" data-i18n="products_trust3_title">قطع غيار أصلية</p>
+                            <p class="text-sm text-gray-600" data-i18n="products_trust3_desc">مخزون دائم من قطع الغيار لجميع الموديلات</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1056,6 +1395,7 @@
                         <li><a href="#home" class="hover:text-cyan-400 transition" data-i18n="nav_home">الرئيسية</a></li>
                         <li><a href="#about" class="hover:text-cyan-400 transition" data-i18n="nav_about">من نحن</a></li>
                         <li><a href="#services" class="hover:text-cyan-400 transition" data-i18n="nav_services">خدماتنا</a></li>
+                        <li><a href="#products" class="hover:text-cyan-400 transition" data-i18n="nav_products">المنتجات</a></li>
                         <li><a href="#gallery" class="hover:text-cyan-400 transition" data-i18n="nav_gallery">معرض الأبواب</a></li>
                         <li><a href="#supply" class="hover:text-cyan-400 transition" data-i18n="nav_supply">التوريدات</a></li>
                         <li><a href="#contact" class="hover:text-cyan-400 transition" data-i18n="nav_contact">اتصل بنا</a></li>
@@ -1084,6 +1424,45 @@
     <a href="https://wa.me/201000046215" target="_blank" rel="noopener noreferrer" id="whatsapp-float" class="whatsapp-float" data-i18n-title="whatsapp_float_title" title="تواصل عبر واتساب" aria-label="تواصل عبر واتساب">
         <i class="fab fa-whatsapp" aria-hidden="true"></i>
     </a>
+
+    <!-- ============ Compare Bar ============ -->
+    <div id="compare-bar" class="compare-bar" role="region" aria-label="شريط المقارنة">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3">
+            <div class="flex items-center gap-2 font-bold">
+                <i class="fas fa-balance-scale text-cyan-400" aria-hidden="true"></i>
+                <span data-i18n="products_compare_title">المقارنة</span>
+                <span id="compare-count" class="text-cyan-400">(0/3)</span>
+            </div>
+            <div id="compare-chips" class="flex flex-wrap gap-2 flex-1"></div>
+            <div class="flex items-center gap-2">
+                <button id="compare-now-btn" class="btn-primary text-white px-5 py-2 rounded-full font-semibold disabled:opacity-50 disabled:cursor-not-allowed" data-i18n="products_compare_now">قارن الآن</button>
+                <button id="compare-clear-btn" class="px-4 py-2 rounded-full border border-gray-500 text-gray-300 hover:text-white hover:border-white transition" data-i18n="products_compare_clear">مسح</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ Quick View Modal ============ -->
+    <div id="quickview-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="تفاصيل المنتج">
+        <div class="modal-panel max-w-4xl relative">
+            <button id="quickview-close" class="absolute top-4 right-4 z-10 w-10 h-10 bg-white/90 rounded-full shadow text-gray-600 hover:text-gray-900" aria-label="إغلاق">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="quickview-body"></div>
+        </div>
+    </div>
+
+    <!-- ============ Compare Modal ============ -->
+    <div id="compare-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="مقارنة المنتجات">
+        <div class="modal-panel max-w-5xl relative">
+            <div class="flex items-center justify-between p-5 border-b border-gray-100 sticky top-0 bg-white rounded-t-2xl z-10">
+                <h3 class="text-xl font-bold text-gray-900" data-i18n="products_compare_title">مقارنة المنتجات</h3>
+                <button id="compare-close" class="w-10 h-10 rounded-full bg-gray-100 text-gray-600 hover:bg-gray-200" aria-label="إغلاق">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="compare-body" class="p-5 overflow-x-auto"></div>
+        </div>
+    </div>
 
     <!-- ============ Lightbox ============ -->
     <div id="lightbox" class="lightbox-overlay" role="dialog" aria-modal="true" aria-label="عارض الصور">
@@ -1188,7 +1567,68 @@
                     footer_quick_links: "روابط سريعة",
                     footer_follow: "تابعنا",
                     footer_copyright: "© 2026 شركة سينسور الأندلس للأبواب الفتوسيل الأوتوماتيك. جميع الحقوق محفوظة.",
-                    whatsapp_float_title: "تواصل عبر واتساب"
+                    whatsapp_float_title: "تواصل عبر واتساب",
+                    nav_products: "المنتجات",
+                    products_title: "كتالوج المنتجات",
+                    products_heading: "معرض منتجات سينسور",
+                    products_desc: "استعرض تشكيلة موديلات سينسور من الأبواب الأوتوماتيكية والحساسات وقطع الغيار — مواصفات كاملة، عرض سعر سريع عبر واتساب، ومقارنة بين الموديلات.",
+                    products_search_placeholder: "ابحث باسم المنتج أو كود الموديل...",
+                    products_cat_all: "كل المنتجات",
+                    products_sector_all: "كل القطاعات",
+                    products_sector_hospital: "مستشفيات",
+                    products_sector_mall: "مولات",
+                    products_sector_hotel: "فنادق",
+                    products_sort_popular: "الأكثر طلبًا",
+                    products_sort_new: "الأحدث",
+                    products_sort_name: "الاسم",
+                    products_featured_label: "المنتج المميز",
+                    products_details: "التفاصيل",
+                    products_quote: "عرض سعر واتساب",
+                    products_quote_note: "اطلب عرض سعر",
+                    products_compare_add: "أضف للمقارنة",
+                    products_compare_added: "تمت الإضافة ✓",
+                    products_empty: "لا توجد منتجات مطابقة للبحث",
+                    products_empty_reset: "إعادة ضبط الفلاتر",
+                    products_trust1_title: "ضمان 36 شهرًا",
+                    products_trust1_desc: "على جميع الموديلات مع ضمان مكتوب",
+                    products_trust2_title: "تركيب وصيانة معتمدة",
+                    products_trust2_desc: "فريق فني متخصص يركب ويصون جميع الموديلات",
+                    products_trust3_title: "قطع غيار أصلية",
+                    products_trust3_desc: "مخزون دائم من قطع الغيار لجميع الموديلات",
+                    products_qv_specs: "المواصفات الفنية",
+                    products_qv_projects: "مشاريع نفّذناها بهذا المنتج",
+                    products_qv_request: "اطلب عبر النموذج",
+                    products_compare_title: "المقارنة",
+                    products_compare_now: "قارن الآن",
+                    products_compare_clear: "مسح",
+                    products_compare_hint: "اختر موديلين على الأقل للمقارنة",
+                    products_compare_max: "يمكن مقارنة 3 موديلات كحد أقصى",
+                    products_hover_hint: "مرّر المؤشر لفتح الباب",
+                    cat_sliding: "أبواب منزلقة",
+                    cat_hermetic: "أبواب هيرميتية",
+                    cat_fire: "ضد الحريق",
+                    cat_swing: "أحادية الطرف",
+                    cat_telescopic: "تلسكوبية",
+                    cat_curved: "مقوّسة",
+                    cat_shutter: "شتر وروولات",
+                    cat_parts: "قطع غيار وحساسات",
+                    badge_ce: "CE معتمد",
+                    badge_tuv: "TÜV معتمد",
+                    badge_warranty: "ضمان 36 شهر",
+                    badge_best: "الأكثر مبيعًا",
+                    badge_new: "جديد",
+                    spec_model: "كود الموديل",
+                    spec_cat: "الفئة",
+                    spec_motor: "الموتور",
+                    spec_weight: "أقصى وزن",
+                    spec_width: "أقصى عرض",
+                    spec_speed: "سرعة الفتح",
+                    spec_power: "التغذية الكهربائية",
+                    spec_noise: "مستوى الضوضاء",
+                    spec_range: "مدى الكشف",
+                    spec_fire: "مقاومة الحريق",
+                    spec_warranty: "الضمان",
+                    spec_use: "الاستخدام"
                 },
                 en: {
                     title: "Sensor - Automatic Doors",
@@ -1274,7 +1714,68 @@
                     footer_quick_links: "Quick Links",
                     footer_follow: "Follow Us",
                     footer_copyright: "© 2026 Sensor Al-Andalos Automatic Doors. All rights reserved.",
-                    whatsapp_float_title: "Contact via WhatsApp"
+                    whatsapp_float_title: "Contact via WhatsApp",
+                    nav_products: "Products",
+                    products_title: "Product Catalog",
+                    products_heading: "Sensor Product Showroom",
+                    products_desc: "Browse Sensor's range of automatic doors, sensors and spare parts — full specs, quick WhatsApp quotes and side-by-side model comparison.",
+                    products_search_placeholder: "Search by product name or model code...",
+                    products_cat_all: "All Products",
+                    products_sector_all: "All Sectors",
+                    products_sector_hospital: "Hospitals",
+                    products_sector_mall: "Malls",
+                    products_sector_hotel: "Hotels",
+                    products_sort_popular: "Most Popular",
+                    products_sort_new: "Newest",
+                    products_sort_name: "Name",
+                    products_featured_label: "Featured Product",
+                    products_details: "Details",
+                    products_quote: "WhatsApp Quote",
+                    products_quote_note: "Request a quote",
+                    products_compare_add: "Add to compare",
+                    products_compare_added: "Added ✓",
+                    products_empty: "No products match your search",
+                    products_empty_reset: "Reset filters",
+                    products_trust1_title: "36-Month Warranty",
+                    products_trust1_desc: "On all models with written warranty",
+                    products_trust2_title: "Certified Installation & Service",
+                    products_trust2_desc: "A specialized team installs and maintains all models",
+                    products_trust3_title: "Original Spare Parts",
+                    products_trust3_desc: "Permanent stock of spare parts for all models",
+                    products_qv_specs: "Technical Specifications",
+                    products_qv_projects: "Projects Built With This Product",
+                    products_qv_request: "Request via Form",
+                    products_compare_title: "Compare",
+                    products_compare_now: "Compare Now",
+                    products_compare_clear: "Clear",
+                    products_compare_hint: "Select at least two models to compare",
+                    products_compare_max: "You can compare up to 3 models",
+                    products_hover_hint: "Hover to open the doors",
+                    cat_sliding: "Sliding Doors",
+                    cat_hermetic: "Hermetic Doors",
+                    cat_fire: "Fire Rated",
+                    cat_swing: "Swing Doors",
+                    cat_telescopic: "Telescopic",
+                    cat_curved: "Curved",
+                    cat_shutter: "Rolling Shutters",
+                    cat_parts: "Parts & Sensors",
+                    badge_ce: "CE Certified",
+                    badge_tuv: "TÜV Approved",
+                    badge_warranty: "36-Month Warranty",
+                    badge_best: "Best Seller",
+                    badge_new: "New",
+                    spec_model: "Model Code",
+                    spec_cat: "Category",
+                    spec_motor: "Motor",
+                    spec_weight: "Max Weight",
+                    spec_width: "Max Width",
+                    spec_speed: "Opening Speed",
+                    spec_power: "Power",
+                    spec_noise: "Noise Level",
+                    spec_range: "Detection Range",
+                    spec_fire: "Fire Resistance",
+                    spec_warranty: "Warranty",
+                    spec_use: "Use Case"
                 }
             };
 
@@ -1290,6 +1791,539 @@
             let currentLang = 'ar';
             let lightboxImages = [];
             let currentImageIndex = 0;
+
+            // ============ معرض المنتجات ============
+            const PRODUCTS = [
+                {
+                    id: 'SD-2200', cat: 'sliding', rank: 1, isNew: false, featured: true,
+                    sectors: ['mall', 'hotel'],
+                    img: 'images/products/sd-2200.jpg',
+                    name: { ar: 'باب فتوسيل منزلق SD-2200', en: 'SD-2200 Sliding Auto Door' },
+                    tagline: { ar: 'الخيار الأمثل للمداخل ذات الحركة الكثيفة', en: 'The ideal choice for high-traffic entrances' },
+                    desc: {
+                        ar: 'باب منزلق أوتوماتيكي بحساس رادار ذكي وموتور 55 واط، يتحمل حتى 150 كجم لكل ضلفة، مثالي للمولات والفنادق والمباني الإدارية. يعمل بهدوء تام مع إمكانية التحكم في سرعة الفتح والغلق.',
+                        en: 'An automatic sliding door with a smart radar sensor and 55W motor, handling up to 150 kg per leaf. Ideal for malls, hotels and office buildings. Ultra-quiet operation with adjustable opening and closing speed.'
+                    },
+                    specs: { motor: '55W', weight: '150 kg', width: '3000 mm', speed: '600 mm/s', power: '220V / 50Hz', noise: '≤ 45 dB', warranty: { ar: '36 شهرًا', en: '36 months' } }
+                },
+                {
+                    id: 'HD-3300', cat: 'hermetic', rank: 2, isNew: false, featured: false,
+                    sectors: ['hospital'],
+                    img: 'images/products/hd-3300.jpg',
+                    name: { ar: 'باب هيرميتى للمستشفيات HD-3300', en: 'HD-3300 Hermetic Hospital Door' },
+                    tagline: { ar: 'عزل كامل وبيئة معقمة لغرف العمليات', en: 'Complete sealing for a sterile environment' },
+                    desc: {
+                        ar: 'باب منزلق هيرميتى بحشوة مانعة للتسرب يحقق عزلاً كاملاً للصوت والغبار والهواء، مصمم لغرف العمليات والوحدات العناية المركزة، سهل التعقيم ومطابق للمعايير الطبية.',
+                        en: 'A hermetically sealed sliding door designed for operating rooms and ICUs. Blocks air, dust and sound; easy to sterilize and compliant with medical standards.'
+                    },
+                    specs: { motor: '100W', weight: '200 kg', width: '2500 mm', speed: '400 mm/s', power: '220V / 50Hz', noise: '≤ 42 dB', warranty: { ar: '36 شهرًا', en: '36 months' } }
+                },
+                {
+                    id: 'FD-500', cat: 'fire', rank: 3, isNew: false, featured: false,
+                    sectors: ['hospital', 'hotel'],
+                    img: 'images/products/fd-500.jpg',
+                    name: { ar: 'باب أوتوماتيك ضد الحريق FD-500', en: 'FD-500 Fire-Rated Auto Door' },
+                    tagline: { ar: 'حماية معتمدة تصمد أمام الحريق', en: 'Certified protection that endures fire' },
+                    desc: {
+                        ar: 'باب معدني أوتوماتيك مقاوم للحريق بشهادة CE، يغلق تلقائيًا عند انذار الحريق، مزود بزجاج مقاوم للحرارة وإطارات مقوّاة — مثالي للممرات الطوارئ والمصاعد والمنشآت الحيوية.',
+                        en: 'A CE-certified fire-rated automatic door that closes upon fire alarm. Heat-resistant glass and reinforced frames — ideal for emergency corridors, elevators and critical facilities.'
+                    },
+                    specs: { motor: '80W', weight: '180 kg', width: '2200 mm', speed: '300 mm/s', power: '220V / 50Hz', fire: { ar: 'حتى 120 دقيقة', en: 'Up to 120 min' }, warranty: { ar: '36 شهرًا', en: '36 months' } }
+                },
+                {
+                    id: 'TL-1800', cat: 'telescopic', rank: 4, isNew: false, featured: false,
+                    sectors: ['mall', 'hospital'],
+                    img: 'images/products/tl-1800.jpg',
+                    name: { ar: 'باب تلسكوبي TL-1800', en: 'TL-1800 Telescopic Auto Door' },
+                    tagline: { ar: 'فتحة عريضة في مساحة سقف صغيرة', en: 'A wide opening in a compact space' },
+                    desc: {
+                        ar: 'أربع ضلف متراكبة تفتح بالتتابع لتوفير أقصى عرض ممكن للعبور مع تقليل المساحة المطلوبة فوق الباب، مثالي للمداخل العريضة في المولات والمنشآت الطبية.',
+                        en: 'Four overlapping leaves open sequentially to provide maximum passage width with minimal header space. Ideal for wide entrances at malls and medical facilities.'
+                    },
+                    specs: { motor: '75W', weight: '120 kg', width: '4200 mm', speed: '550 mm/s', power: '220V / 50Hz', warranty: { ar: '36 شهرًا', en: '36 months' } }
+                },
+                {
+                    id: 'SW-120', cat: 'swing', rank: 5, isNew: false, featured: false,
+                    sectors: ['hospital', 'mall'],
+                    img: 'images/products/sw-120.jpg',
+                    name: { ar: 'باب أوتوماتيك أحادي الطرف SW-120', en: 'SW-120 Automatic Swing Door' },
+                    tagline: { ar: 'حل عملي للمداخل متوسطة الحركة', en: 'A practical solution for medium-traffic entrances' },
+                    desc: {
+                        ar: 'مشغّل أحادي الطرف بذراع خارجية، مناسب للأبواب القائمة والجاهزة بدون الحاجة لأعمال تكسير، يعمل بالحساس أو الزرار أو البطاقة الذكية.',
+                        en: 'A single-leaf swing operator with an external arm, suitable for existing doors without major construction. Operates via sensor, push button or smart card.'
+                    },
+                    specs: { motor: '60W', weight: '120 kg', width: '1200 mm', speed: '450 mm/s', power: '220V / 50Hz', warranty: { ar: '24 شهرًا', en: '24 months' } }
+                },
+                {
+                    id: 'CV-900', cat: 'curved', rank: 6, isNew: true, featured: false,
+                    sectors: ['hotel', 'mall'],
+                    img: 'images/products/cv-900.jpg',
+                    name: { ar: 'باب مقوّس أوتوماتيك CV-900', en: 'CV-900 Curved Auto Door' },
+                    tagline: { ar: 'لمسة معمارية فاخرة للمداخل الرئيسية', en: 'A luxurious architectural statement' },
+                    desc: {
+                        ar: 'باب منزلق بزجاج منحنى ومسار دائري يمنح مظهرًا فاخرًا للمداخل الرئيسية، مثالي للفنادق والمولات الراقية مع تشغيل هادئ وسلس.',
+                        en: 'A curved sliding glass door with an arc track for main entrances. Perfect for luxury hotels and upscale malls, with smooth and silent operation.'
+                    },
+                    specs: { motor: '55W', weight: '130 kg', width: '3600 mm', speed: '500 mm/s', power: '220V / 50Hz', warranty: { ar: '36 شهرًا', en: '36 months' } }
+                },
+                {
+                    id: 'RS-600', cat: 'shutter', rank: 7, isNew: false, featured: false,
+                    sectors: ['mall'],
+                    img: 'images/products/rs-600.jpg',
+                    name: { ar: 'شتر رول أوتوماتيك RS-600', en: 'RS-600 Automatic Rolling Shutter' },
+                    tagline: { ar: 'أمان عالٍ للمحلات والمخازن', en: 'High security for shops and warehouses' },
+                    desc: {
+                        ar: 'شتر معدني متحرك بموتور قوي وتحكم عن بُعد، يتوفر بمقاسات مخصصة مع خيارات عزل حراري وضوضاء منخفضة، مناسب للمحلات والمخازن والجراجات.',
+                        en: 'A metal rolling shutter with a powerful motor and remote control. Custom sizes available with thermal insulation and low-noise options.'
+                    },
+                    specs: { motor: '350W', weight: { ar: 'حتى 40 م²', en: 'Up to 40 m²' }, width: '6000 mm', speed: '150 mm/s', power: '220V / 50Hz', warranty: { ar: '24 شهرًا', en: '24 months' } }
+                },
+                {
+                    id: 'PX-900 PRO', cat: 'parts', rank: 8, isNew: true, featured: false,
+                    sectors: ['hospital', 'mall', 'hotel'],
+                    img: 'images/products/px-900.jpg',
+                    name: { ar: 'حساس رادار PX-900 PRO', en: 'PX-900 PRO Radar Motion Sensor' },
+                    tagline: { ar: 'كشف ذكي لفتح الأبواب بدون لمس', en: 'Smart detection for hands-free entry' },
+                    desc: {
+                        ar: 'حساس رادار ميكروويف للكشف عن الاقتراب وفتح الأبواب تلقائيًا، يعمل بكفاءة في جميع الظروف الجوية، متوافق مع جميع موديلات الأبواب الأوتوماتيكية.',
+                        en: 'A microwave radar sensor that detects approaching motion to open doors automatically. Efficient in all weather conditions and compatible with all automatic door models.'
+                    },
+                    specs: { power: '24V DC', range: { ar: 'حتى 4 متر', en: 'Up to 4 m' }, warranty: { ar: '12 شهرًا', en: '12 months' } }
+                },
+                {
+                    id: 'OP-55', cat: 'parts', rank: 9, isNew: false, featured: false,
+                    sectors: ['hospital', 'mall', 'hotel'],
+                    img: 'images/products/op-55.jpg',
+                    name: { ar: 'مشغّل باب أوتوماتيك OP-55', en: 'OP-55 Door Operator Unit' },
+                    tagline: { ar: 'قلب الأبواب الأوتوماتيكية', en: 'The heart of every automatic door' },
+                    desc: {
+                        ar: 'وحدة المشغّل الكاملة (الموتور والكونترول والسير) لجميع الأبواب المنزلقة، قطعة غيار أصلية بضمان، مثالية لاستبدال الوحدات القديمة أو ترقية الأبواب اليدوية.',
+                        en: 'The complete operator unit (motor, controller and belt) for all sliding doors. An original spare part with warranty — perfect for replacing old units or upgrading manual doors.'
+                    },
+                    specs: { motor: '55W', weight: '150 kg', width: '3000 mm', power: '220V / 50Hz', warranty: { ar: '12 شهرًا', en: '12 months' } }
+                }
+            ];
+
+            const CATS = ['sliding', 'hermetic', 'fire', 'swing', 'telescopic', 'curved', 'shutter', 'parts'];
+            const SPEC_ORDER = ['motor', 'weight', 'width', 'speed', 'power', 'noise', 'range', 'fire', 'warranty'];
+            const PROJECT_MAP = {
+                hospital: { img: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=600', name: { ar: 'مستشفى السلام', en: 'Al Salam Hospital' } },
+                mall: { img: 'mall.jpg', name: { ar: 'مول النخيل', en: 'Al Nakheel Mall' } },
+                hotel: { img: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600', name: { ar: 'فندق جراند بلازا', en: 'Grand Plaza Hotel' } }
+            };
+
+            const productsGrid = document.getElementById('products-grid');
+            const productsEmpty = document.getElementById('products-empty');
+            const productsFeatured = document.getElementById('products-featured');
+            const productCats = document.getElementById('product-cats');
+            const productSearch = document.getElementById('product-search');
+            const productSector = document.getElementById('product-sector');
+            const productSort = document.getElementById('product-sort');
+            const compareBar = document.getElementById('compare-bar');
+            const compareChips = document.getElementById('compare-chips');
+            const compareCount = document.getElementById('compare-count');
+            const compareNowBtn = document.getElementById('compare-now-btn');
+            const quickviewModal = document.getElementById('quickview-modal');
+            const quickviewBody = document.getElementById('quickview-body');
+            const compareModal = document.getElementById('compare-modal');
+            const compareBody = document.getElementById('compare-body');
+
+            let activeCat = 'all';
+            let searchQuery = '';
+            let compareIds = [];
+            let quickviewId = null;
+
+            function T(key) {
+                return (translations[currentLang] && translations[currentLang][key]) || key;
+            }
+
+            function val(v) {
+                return (v && typeof v === 'object') ? (v[currentLang] || v.ar) : v;
+            }
+
+            function esc(s) {
+                return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            }
+
+            function badgeHtml(type) {
+                const map = {
+                    best: ['badge-amber', 'fas fa-crown', 'badge_best'],
+                    new: ['badge-green', 'fas fa-star', 'badge_new'],
+                    ce: ['badge-blue', 'fas fa-certificate', 'badge_ce'],
+                    tuv: ['badge-slate', 'fas fa-award', 'badge_tuv'],
+                    warranty: ['badge-red', 'fas fa-shield-alt', 'badge_warranty']
+                };
+                const m = map[type];
+                return '<span class="product-badge ' + m[0] + '"><i class="' + m[1] + '" aria-hidden="true"></i> ' + esc(T(m[2])) + '</span>';
+            }
+
+            function productBadges(p) {
+                const list = [];
+                if (p.featured) list.push('best');
+                if (p.isNew) list.push('new');
+                list.push('ce');
+                if (p.cat !== 'parts') list.push('tuv');
+                list.push('warranty');
+                return list.slice(0, 3).map(badgeHtml).join('');
+            }
+
+            function productCardHtml(p) {
+                const inCompare = compareIds.includes(p.id);
+                const miniSpecs = ['motor', 'weight', 'speed'].filter(k => p.specs[k]).map(k =>
+                    '<div class="bg-gray-50 rounded-xl py-2">' +
+                        '<div class="text-[11px] text-gray-400">' + esc(T('spec_' + k)) + '</div>' +
+                        '<div class="text-sm font-bold text-gray-800">' + esc(val(p.specs[k])) + '</div>' +
+                    '</div>'
+                ).join('');
+                return '' +
+                '<article class="product-card reveal" data-id="' + p.id + '">' +
+                    '<div class="product-media">' +
+                        '<img src="' + p.img + '" alt="' + esc(val(p.name)) + '" loading="lazy" decoding="async">' +
+                        '<div class="mini-door-panel mini-left"></div>' +
+                        '<div class="mini-door-panel mini-right"></div>' +
+                        '<div class="product-hint"><i class="fas fa-hand-pointer" aria-hidden="true"></i> ' + esc(T('products_hover_hint')) + '</div>' +
+                        '<div class="product-badges">' + productBadges(p) + '</div>' +
+                    '</div>' +
+                    '<div class="p-5 flex flex-col flex-1">' +
+                        '<div class="flex items-center justify-between mb-2">' +
+                            '<span class="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">' + esc(T('cat_' + p.cat)) + '</span>' +
+                            '<span class="text-xs text-gray-400 font-mono">' + p.id + '</span>' +
+                        '</div>' +
+                        '<h3 class="text-lg font-bold text-gray-900 mb-1 leading-snug">' + esc(val(p.name)) + '</h3>' +
+                        '<p class="text-sm text-gray-500 mb-4">' + esc(val(p.tagline)) + '</p>' +
+                        '<div class="grid grid-cols-3 gap-2 mb-4 text-center">' + miniSpecs + '</div>' +
+                        '<div class="mt-auto">' +
+                            '<div class="mb-3">' +
+                                '<span class="font-bold text-blue-700"><i class="fas fa-tag" aria-hidden="true"></i> ' + esc(T('products_quote_note')) + '</span>' +
+                            '</div>' +
+                            '<div class="flex gap-2">' +
+                                '<button data-action="quickview" data-id="' + p.id + '" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold py-2.5 rounded-xl transition">' +
+                                    '<i class="fas fa-eye" aria-hidden="true"></i> ' + esc(T('products_details')) +
+                                '</button>' +
+                                '<button data-action="whatsapp" data-id="' + p.id + '" class="flex-1 bg-green-500 hover:bg-green-600 text-white text-sm font-bold py-2.5 rounded-xl transition">' +
+                                    '<i class="fab fa-whatsapp" aria-hidden="true"></i> ' + esc(T('products_quote')) +
+                                '</button>' +
+                                '<button data-action="compare-toggle" data-id="' + p.id + '" title="' + esc(T('products_compare_add')) + '" aria-pressed="' + inCompare + '" class="w-11 shrink-0 rounded-xl border-2 transition ' + (inCompare ? 'border-blue-600 bg-blue-50 text-blue-600' : 'border-gray-200 text-gray-400 hover:border-blue-400 hover:text-blue-500') + '">' +
+                                    '<i class="fas fa-balance-scale" aria-hidden="true"></i>' +
+                                '</button>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' +
+                '</article>';
+            }
+
+            function renderFeatured() {
+                const p = PRODUCTS.find(x => x.featured);
+                if (!p || !productsFeatured) return;
+                const pills = ['motor', 'weight', 'width', 'speed'].filter(k => p.specs[k]).map(k =>
+                    '<span class="featured-spec-pill">' + esc(T('spec_' + k)) + ': ' + esc(val(p.specs[k])) + '</span>'
+                ).join('');
+                productsFeatured.innerHTML = '' +
+                '<div class="featured-banner reveal">' +
+                    '<img class="featured-img" src="' + p.img + '" alt="' + esc(val(p.name)) + '" loading="lazy" decoding="async">' +
+                    '<div class="featured-content">' +
+                        '<span class="inline-flex items-center gap-2 bg-amber-400 text-amber-950 text-xs font-extrabold px-4 py-1.5 rounded-full mb-4">' +
+                            '<i class="fas fa-crown" aria-hidden="true"></i> ' + esc(T('products_featured_label')) +
+                        '</span>' +
+                        '<h3 class="text-2xl md:text-3xl font-extrabold text-white mb-2 leading-snug">' + esc(val(p.name)) + '</h3>' +
+                        '<p class="text-gray-200 mb-5">' + esc(val(p.tagline)) + '</p>' +
+                        '<div class="flex flex-wrap gap-2.5 mb-6">' + pills + '</div>' +
+                        '<div class="flex flex-wrap gap-3">' +
+                            '<button data-action="quickview" data-id="' + p.id + '" class="btn-primary text-white px-6 py-3 rounded-full font-bold shadow-lg">' +
+                                '<i class="fas fa-eye" aria-hidden="true"></i> ' + esc(T('products_details')) +
+                            '</button>' +
+                            '<button data-action="whatsapp" data-id="' + p.id + '" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full font-bold shadow-lg transition">' +
+                                '<i class="fab fa-whatsapp" aria-hidden="true"></i> ' + esc(T('products_quote')) +
+                            '</button>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+            }
+
+            function renderCats() {
+                if (!productCats) return;
+                productCats.innerHTML = [{ id: 'all' }].concat(CATS.map(id => ({ id: id }))).map(c => {
+                    const label = c.id === 'all' ? T('products_cat_all') : T('cat_' + c.id);
+                    return '<button class="chip ' + (activeCat === c.id ? 'active' : '') + '" data-action="cat" data-cat="' + c.id + '">' + esc(label) + '</button>';
+                }).join('');
+            }
+
+            function getFiltered() {
+                const sector = productSector ? productSector.value : 'all';
+                let list = PRODUCTS.filter(p => {
+                    if (activeCat !== 'all' && p.cat !== activeCat) return false;
+                    if (sector !== 'all' && !(p.sectors || []).includes(sector)) return false;
+                    if (searchQuery) {
+                        const hay = (p.id + ' ' + val(p.name) + ' ' + val(p.tagline) + ' ' + T('cat_' + p.cat)).toLowerCase();
+                        if (!hay.includes(searchQuery)) return false;
+                    }
+                    return true;
+                });
+                const sort = productSort ? productSort.value : 'popular';
+                if (sort === 'new') {
+                    list.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0) || a.rank - b.rank);
+                } else if (sort === 'name') {
+                    list.sort((a, b) => String(val(a.name)).localeCompare(String(val(b.name)), currentLang));
+                } else {
+                    list.sort((a, b) => a.rank - b.rank);
+                }
+                return list;
+            }
+
+            function renderProductsUI() {
+                if (!productsGrid) return;
+                renderCats();
+                renderFeatured();
+                const list = getFiltered();
+                productsGrid.innerHTML = list.map(productCardHtml).join('');
+                if (productsEmpty) productsEmpty.classList.toggle('hidden', list.length !== 0);
+                productsGrid.classList.toggle('hidden', list.length === 0);
+                renderCompareBar();
+                if (quickviewId && quickviewModal && quickviewModal.classList.contains('active')) fillQuickView(quickviewId);
+                if (compareModal && compareModal.classList.contains('active')) fillCompare();
+                observeReveals();
+            }
+
+            let revealObserver = null;
+            function observeReveals() {
+                const targets = document.querySelectorAll('.reveal:not(.visible)');
+                if (!('IntersectionObserver' in window)) {
+                    targets.forEach(t => t.classList.add('visible'));
+                    return;
+                }
+                if (!revealObserver) {
+                    revealObserver = new IntersectionObserver((entries) => {
+                        entries.forEach(e => {
+                            if (e.isIntersecting) {
+                                e.target.classList.add('visible');
+                                revealObserver.unobserve(e.target);
+                            }
+                        });
+                    }, { threshold: 0.12 });
+                }
+                targets.forEach(t => revealObserver.observe(t));
+            }
+
+            function renderCompareBar() {
+                if (!compareBar) return;
+                compareBar.classList.toggle('show', compareIds.length > 0);
+                document.body.classList.toggle('compare-open', compareIds.length > 0);
+                if (compareCount) compareCount.textContent = '(' + compareIds.length + '/3)';
+                if (compareChips) {
+                    compareChips.innerHTML = compareIds.map(id => {
+                        const p = PRODUCTS.find(x => x.id === id);
+                        return p ? '<span class="bg-white/10 border border-white/20 rounded-full px-3 py-1.5 text-sm flex items-center gap-2">' +
+                            esc(val(p.name)) +
+                            '<button data-action="compare-remove" data-id="' + p.id + '" class="text-gray-400 hover:text-white" aria-label="إزالة"><i class="fas fa-times"></i></button>' +
+                        '</span>' : '';
+                    }).join('');
+                }
+                if (compareNowBtn) compareNowBtn.disabled = compareIds.length < 2;
+            }
+
+            function toggleCompare(id) {
+                if (compareIds.includes(id)) {
+                    compareIds = compareIds.filter(x => x !== id);
+                } else {
+                    if (compareIds.length >= 3) {
+                        alert(T('products_compare_max'));
+                        return;
+                    }
+                    compareIds.push(id);
+                }
+                renderProductsUI();
+            }
+
+            function fillQuickView(id) {
+                const p = PRODUCTS.find(x => x.id === id);
+                if (!p || !quickviewBody) return;
+                const inCompare = compareIds.includes(p.id);
+                const specRows = ['model', 'cat'].concat(SPEC_ORDER).filter(k => k === 'model' || k === 'cat' || p.specs[k]).map(k => {
+                    let value;
+                    if (k === 'model') value = p.id;
+                    else if (k === 'cat') value = T('cat_' + p.cat);
+                    else value = val(p.specs[k]);
+                    return '<div class="bg-gray-50 rounded-xl p-3">' +
+                        '<div class="text-xs text-gray-400 mb-1">' + esc(T('spec_' + k)) + '</div>' +
+                        '<div class="font-bold text-gray-800 text-sm">' + esc(value) + '</div>' +
+                    '</div>';
+                }).join('');
+                const projects = (p.sectors || []).map(s => PROJECT_MAP[s]).filter(Boolean).map(pr =>
+                    '<figure class="gallery-image rounded-xl overflow-hidden relative group cursor-pointer h-28" data-full="' + pr.img + '" role="button" tabindex="0">' +
+                        '<img src="' + pr.img + '" alt="' + esc(val(pr.name)) + '" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy">' +
+                        '<figcaption class="absolute inset-x-0 bottom-0 bg-black/60 text-white text-xs p-2 text-center">' + esc(val(pr.name)) + '</figcaption>' +
+                    '</figure>'
+                ).join('');
+                quickviewBody.innerHTML = '' +
+                '<div class="grid md:grid-cols-2">' +
+                    '<div class="relative">' +
+                        '<img src="' + p.img + '" alt="' + esc(val(p.name)) + '" class="w-full h-full max-h-[420px] object-cover">' +
+                        '<div class="product-badges">' + productBadges(p) + '</div>' +
+                    '</div>' +
+                    '<div class="p-6 md:p-8">' +
+                        '<div class="flex items-center gap-2 mb-2">' +
+                            '<span class="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">' + esc(T('cat_' + p.cat)) + '</span>' +
+                            '<span class="text-xs text-gray-400 font-mono">' + p.id + '</span>' +
+                        '</div>' +
+                        '<h3 class="text-2xl font-extrabold text-gray-900 mb-2 leading-snug">' + esc(val(p.name)) + '</h3>' +
+                        '<p class="text-blue-600 font-semibold mb-3">' + esc(val(p.tagline)) + '</p>' +
+                        '<p class="text-gray-600 text-sm leading-relaxed mb-5">' + esc(val(p.desc)) + '</p>' +
+                        '<h4 class="font-bold text-gray-900 mb-3"><i class="fas fa-clipboard-list text-blue-600" aria-hidden="true"></i> ' + esc(T('products_qv_specs')) + '</h4>' +
+                        '<div class="grid grid-cols-2 gap-2.5 mb-6">' + specRows + '</div>' +
+                        '<h4 class="font-bold text-gray-900 mb-3"><i class="fas fa-hard-hat text-blue-600" aria-hidden="true"></i> ' + esc(T('products_qv_projects')) + '</h4>' +
+                        '<div class="grid grid-cols-3 gap-2.5 mb-6">' + projects + '</div>' +
+                        '<div class="flex flex-wrap gap-2.5">' +
+                            '<button data-action="whatsapp" data-id="' + p.id + '" class="flex-1 bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-2">' +
+                                '<i class="fab fa-whatsapp text-lg" aria-hidden="true"></i> ' + esc(T('products_quote')) +
+                            '</button>' +
+                            '<button data-action="form-request" data-id="' + p.id + '" class="flex-1 btn-primary text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2">' +
+                                '<i class="fas fa-paper-plane" aria-hidden="true"></i> ' + esc(T('products_qv_request')) +
+                            '</button>' +
+                            '<button data-action="compare-toggle" data-id="' + p.id + '" aria-pressed="' + inCompare + '" class="px-4 py-3 rounded-xl border-2 font-bold transition flex items-center gap-2 ' + (inCompare ? 'border-blue-600 bg-blue-50 text-blue-600' : 'border-gray-200 text-gray-500 hover:border-blue-400 hover:text-blue-500') + '">' +
+                                '<i class="fas fa-balance-scale" aria-hidden="true"></i> ' + esc(inCompare ? T('products_compare_added') : T('products_compare_add')) +
+                            '</button>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>';
+            }
+
+            function openQuickView(id) {
+                quickviewId = id;
+                fillQuickView(id);
+                quickviewModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeQuickView() {
+                quickviewId = null;
+                quickviewModal.classList.remove('active');
+                if (!compareModal.classList.contains('active')) document.body.style.overflow = '';
+            }
+
+            function fillCompare() {
+                const items = compareIds.map(id => PRODUCTS.find(x => x.id === id)).filter(Boolean);
+                const rows = ['model', 'cat'].concat(SPEC_ORDER, ['use']);
+                compareBody.innerHTML = '' +
+                '<table class="compare-table w-full min-w-[560px]">' +
+                    '<thead><tr><th></th>' +
+                        items.map(p => '<th>' +
+                            '<img src="' + p.img + '" alt="" class="w-full h-24 object-cover rounded-xl mb-2">' +
+                            '<div class="font-bold text-gray-900 text-sm leading-tight">' + esc(val(p.name)) + '</div>' +
+                        '</th>').join('') +
+                    '</tr></thead>' +
+                    '<tbody>' +
+                        rows.map(k => {
+                            const cells = items.map(p => {
+                                if (k === 'model') return p.id;
+                                if (k === 'cat') return T('cat_' + p.cat);
+                                if (k === 'use') return (p.sectors || []).map(s => T('products_sector_' + s)).join('، ');
+                                return p.specs[k] ? val(p.specs[k]) : '—';
+                            });
+                            return '<tr><td>' + esc(T('spec_' + k)) + '</td>' +
+                                cells.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>';
+                        }).join('') +
+                    '</tbody>' +
+                '</table>';
+            }
+
+            function openCompare() {
+                if (compareIds.length < 2) {
+                    alert(T('products_compare_hint'));
+                    return;
+                }
+                fillCompare();
+                compareModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeCompare() {
+                compareModal.classList.remove('active');
+                if (!quickviewModal.classList.contains('active')) document.body.style.overflow = '';
+            }
+
+            function whatsappQuote(id) {
+                const p = PRODUCTS.find(x => x.id === id);
+                if (!p) return;
+                const text = currentLang === 'ar'
+                    ? '🚪 طلب عرض سعر من موقع سينسور:\n\n📦 المنتج: ' + val(p.name) + '\n🔖 كود الموديل: ' + p.id + '\n📏 المقاس المطلوب: \n📝 ملاحظات: '
+                    : '🚪 Quote request from Sensor website:\n\n📦 Product: ' + val(p.name) + '\n🔖 Model: ' + p.id + '\n📏 Required size: \n📝 Notes: ';
+                window.open('https://wa.me/201000046215?text=' + encodeURIComponent(text), '_blank');
+            }
+
+            function formRequest(id) {
+                const p = PRODUCTS.find(x => x.id === id);
+                if (!p) return;
+                if (formServiceSelect) {
+                    const options = translations[currentLang].form_service_options || [];
+                    const supplyOpt = options.find(o => currentLang === 'ar' ? o.indexOf('توريد') !== -1 : o.toLowerCase().indexOf('door supply') !== -1) || options[1];
+                    if (supplyOpt) formServiceSelect.value = supplyOpt;
+                }
+                const msgEl = document.getElementById('message');
+                if (msgEl) {
+                    msgEl.value = currentLang === 'ar'
+                        ? 'أرغب في عرض سعر للمنتج: ' + val(p.name) + ' (كود الموديل: ' + p.id + ')'
+                        : 'I would like a quote for: ' + val(p.name) + ' (Model: ' + p.id + ')';
+                }
+                closeQuickView();
+                closeCompare();
+                const contact = document.getElementById('contact');
+                if (contact) contact.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            document.addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-action]');
+                if (!btn) return;
+                const action = btn.getAttribute('data-action');
+                const id = btn.getAttribute('data-id');
+                if (action === 'quickview') {
+                    openQuickView(id);
+                } else if (action === 'whatsapp') {
+                    whatsappQuote(id);
+                } else if (action === 'compare-toggle') {
+                    toggleCompare(id);
+                } else if (action === 'compare-remove') {
+                    compareIds = compareIds.filter(x => x !== id);
+                    renderProductsUI();
+                } else if (action === 'form-request') {
+                    formRequest(id);
+                } else if (action === 'cat') {
+                    activeCat = btn.getAttribute('data-cat');
+                    renderProductsUI();
+                }
+            });
+
+            if (productSearch) productSearch.addEventListener('input', () => { searchQuery = productSearch.value.trim().toLowerCase(); renderProductsUI(); });
+            if (productSector) productSector.addEventListener('change', renderProductsUI);
+            if (productSort) productSort.addEventListener('change', renderProductsUI);
+
+            const productsResetBtn = document.getElementById('products-reset');
+            if (productsResetBtn) productsResetBtn.addEventListener('click', () => {
+                activeCat = 'all';
+                searchQuery = '';
+                if (productSearch) productSearch.value = '';
+                if (productSector) productSector.value = 'all';
+                if (productSort) productSort.value = 'popular';
+                renderProductsUI();
+            });
+
+            if (compareNowBtn) compareNowBtn.addEventListener('click', openCompare);
+            const compareClearBtn = document.getElementById('compare-clear-btn');
+            if (compareClearBtn) compareClearBtn.addEventListener('click', () => { compareIds = []; renderProductsUI(); });
+
+            const quickviewCloseBtn = document.getElementById('quickview-close');
+            if (quickviewCloseBtn) quickviewCloseBtn.addEventListener('click', closeQuickView);
+            const compareCloseBtn = document.getElementById('compare-close');
+            if (compareCloseBtn) compareCloseBtn.addEventListener('click', closeCompare);
+            if (quickviewModal) quickviewModal.addEventListener('click', (e) => { if (e.target === quickviewModal) closeQuickView(); });
+            if (compareModal) compareModal.addEventListener('click', (e) => { if (e.target === compareModal) closeCompare(); });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key !== 'Escape') return;
+                if (quickviewModal && quickviewModal.classList.contains('active')) closeQuickView();
+                if (compareModal && compareModal.classList.contains('active')) closeCompare();
+            });
+
+            renderProductsUI();
 
             // ============ تطبيق اللغة ============
             function applyLanguage(lang) {
@@ -1350,6 +2384,8 @@
                     whatsappFloat.style.left = lang === 'ar' ? '30px' : 'auto';
                     whatsappFloat.style.right = lang === 'en' ? '30px' : 'auto';
                 }
+
+                renderProductsUI();
 
                 langButtons.forEach(btn => {
                     const btnLang = btn.id.includes('ar') ? 'ar' : 'en';
