@@ -540,10 +540,10 @@ function openProductEditor(id) {
         try {
             setSaving(true);
             if (isNewProduct) {
-                await api('/api/admin/products', { method: 'POST', body });
+                await api('/api/admin/product', { method: 'POST', body });
                 toast('تمت إضافة المنتج');
             } else {
-                await api('/api/admin/products/' + encodeURIComponent(body.id), { method: 'PUT', body });
+                await api('/api/admin/product?id=' + encodeURIComponent(body.id), { method: 'PUT', body });
                 toast('تم حفظ التعديلات');
             }
             closeModal();
@@ -583,7 +583,7 @@ document.addEventListener('click', async (e) => {
     } else if (action === 'delete-product') {
         if (!confirm('هل أنت متأكد من حذف المنتج ' + btn.dataset.id + '؟')) return;
         try {
-            await api('/api/admin/products/' + encodeURIComponent(btn.dataset.id), { method: 'DELETE' });
+            await api('/api/admin/product?id=' + encodeURIComponent(btn.dataset.id), { method: 'DELETE' });
             toast('تم حذف المنتج');
             await loadState();
             drawProductsPage();
@@ -595,7 +595,7 @@ document.addEventListener('click', async (e) => {
     } else if (action === 'delete-category') {
         if (!confirm('هل أنت متأكد من حذف هذه الفئة؟')) return;
         try {
-            await api('/api/admin/categories/' + encodeURIComponent(btn.dataset.id), { method: 'DELETE' });
+            await api('/api/admin/category?id=' + encodeURIComponent(btn.dataset.id), { method: 'DELETE' });
             toast('تم حذف الفئة');
             await loadState();
             renderCategories();
@@ -607,7 +607,7 @@ document.addEventListener('click', async (e) => {
     } else if (action === 'delete-message') {
         if (!confirm('هل تريد حذف هذه الرسالة؟')) return;
         try {
-            await api('/api/admin/messages/' + encodeURIComponent(btn.dataset.id), { method: 'DELETE' });
+            await api('/api/admin/message?id=' + encodeURIComponent(btn.dataset.id), { method: 'DELETE' });
             toast('تم حذف الرسالة');
             await loadState();
             renderMessages();
@@ -616,7 +616,7 @@ document.addEventListener('click', async (e) => {
         }
     } else if (action === 'mark-read') {
         try {
-            await api('/api/admin/messages/' + encodeURIComponent(btn.dataset.id), { method: 'PUT', body: { status: 'read' } });
+            await api('/api/admin/message?id=' + encodeURIComponent(btn.dataset.id), { method: 'PUT', body: { status: 'read' } });
             closeModal();
             await loadState();
             renderMessages();
@@ -703,8 +703,8 @@ function openCategoryEditor(id) {
         if (!body.id || !body.label.ar) { toast('المعرف واسم الفئة مطلوبان', 'error'); return; }
         try {
             setSaving(true);
-            if (c) await api('/api/admin/categories/' + encodeURIComponent(c.id), { method: 'PUT', body });
-            else await api('/api/admin/categories', { method: 'POST', body });
+            if (c) await api('/api/admin/category?id=' + encodeURIComponent(c.id), { method: 'PUT', body });
+            else await api('/api/admin/category', { method: 'POST', body });
             toast('تم حفظ الفئة');
             closeModal();
             await loadState();

@@ -7,6 +7,7 @@ module.exports = async (req, res) => {
         const result = await handleApi({
             method: req.method,
             pathname: (req.url || '').split('?')[0],
+            query: req.query || {},
             body: body || {},
             authHeader: req.headers && req.headers.authorization,
             ip: (req.headers && req.headers['x-forwarded-for']) || 'vercel'
