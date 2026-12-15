@@ -4,3 +4,4 @@ data/db.json.tmp
 uploads/
 *.log
 .testing/
+sensor-project.zip
