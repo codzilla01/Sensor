@@ -5,3 +5,4 @@ uploads/
 *.log
 .testing/
 sensor-project.zip
+*.zip
