@@ -25,10 +25,14 @@
                     <i class="fas fa-lock"></i>
                     <input type="password" id="login-password" class="field" placeholder="أدخل كلمة المرور" autocomplete="current-password" required>
                 </div>
+                <div id="totp-setup" class="totp-setup hidden">
+                    <p class="hint">امسح رمز QR بتطبيق المصادقة، ثم أدخل الرمز الذي يظهر لتأكيد التسجيل.</p>
+                    <div id="totp-qr" class="totp-qr" aria-label="رمز تسجيل تطبيق المصادقة"></div>
+                </div>
                 <label for="login-code" class="field-label" style="margin-top:14px">رمز المصادقة الثنائية</label>
                 <div class="input-with-icon">
                     <i class="fas fa-shield-alt"></i>
-                    <input type="text" id="login-code" class="field" placeholder="000000" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" dir="ltr" required>
+                    <input type="text" id="login-code" class="field" placeholder="000000" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" dir="ltr">
                 </div>
                 <p class="hint">أدخل الرمز الحالي من تطبيق المصادقة.</p>
                 <div id="login-error" class="login-error hidden"><i class="fas fa-exclamation-circle"></i> كلمة المرور غير صحيحة</div>
@@ -93,6 +97,7 @@
     <!-- التنبيهات -->
     <div id="toasts" class="toasts"></div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script src="admin.js"></script>
 </body>
 </html>

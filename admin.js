@@ -77,8 +77,10 @@ async function api(path, options) {
     try { data = await res.json(); } catch (e) { /* empty */ }
 
     if (res.status === 401) {
-        logout();
-        throw new Error('انتهت الجلسة، سجل الدخول مرة أخرى');
+        if (path !== '/api/login') logout();
+        const err = new Error(path === '/api/login' ? (data.error || 'رمز المصادقة غير صحيح') : 'انتهت الجلسة، سجل الدخول مرة أخرى');
+        err.status = res.status;
+        throw err;
     }
     if (!res.ok) {
         const msg = data.code === 'READ_ONLY'
@@ -142,6 +144,18 @@ $('#login-form').addEventListener('submit', async (e) => {
     $('#login-error').classList.add('hidden');
     try {
         const data = await api('/api/login', { method: 'POST', body: { password, code: $('#login-code').value.trim() } });
+        if (data.setupRequired) {
+            $('#totp-setup').classList.remove('hidden');
+            $('#login-code').required = true;
+            $('#login-code').focus();
+            $('#totp-qr').innerHTML = '';
+            if (typeof QRCode !== 'undefined') {
+                new QRCode($('#totp-qr'), { text: data.otpauthUri, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+            } else {
+                $('#totp-qr').textContent = 'تعذر تحميل رمز QR. أعد تحميل الصفحة.';
+            }
+            return;
+        }
         token = data.token;
         localStorage.setItem(TOKEN_KEY, token);
         await loadState();
