@@ -2,6 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
+    <script src="theme.js"></script>
+    <script src="logo-admin.js" defer></script>
+    <link rel="stylesheet" href="theme.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="شركة سينسور للأبواب الأوتوماتيكية – صيانة وتوريد وتركيب أبواب فتوسيل للمستشفيات والمولات والفنادق">
     
@@ -936,6 +939,32 @@
             }
         }
 
+        /* Prevent touch callouts from interrupting the deliberate long press. */
+        .admin-logo {
+            border: 0;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            touch-action: manipulation;
+        }
+        .admin-logo.is-holding { box-shadow: 0 0 0 4px rgba(6, 182, 212, .35); }
+
+        /* Footer social icons retain their brand color when hovered or focused. */
+        .footer-social {
+            display: inline-flex;
+            transition: color .25s ease, text-shadow .25s ease, transform .25s ease;
+        }
+        .footer-social:hover, .footer-social:focus-visible { transform: translateY(-2px); }
+        .footer-social--whatsapp:hover, .footer-social--whatsapp:focus-visible {
+            color: #25d366;
+            text-shadow: 0 0 8px rgba(37, 211, 102, .8), 0 0 20px rgba(37, 211, 102, .5);
+        }
+        .footer-social--facebook:hover, .footer-social--facebook:focus-visible {
+            color: #4b9bff;
+            text-shadow: 0 0 8px rgba(24, 119, 242, .9), 0 0 20px rgba(24, 119, 242, .55);
+        }
+
         /* ============ Responsive ============ */
         @media (max-width: 768px) {
             .door-realistic-frame {
@@ -969,9 +998,9 @@
             <div class="flex justify-between items-center h-16 md:h-20">
                 <!-- الشعار -->
                 <div class="flex items-center gap-2">
-                    <div class="w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-xl flex items-center justify-center shadow-md">
+                    <button type="button" id="admin-logo" class="admin-logo w-10 h-10 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-xl flex items-center justify-center shadow-md" aria-label="لوحة الإدارة — اضغط مطولاً على الشعار" title="اضغط مطولاً لفتح لوحة الإدارة">
                         <i class="fas fa-door-open text-white text-xl" aria-hidden="true"></i>
-                    </div>
+                    </button>
                     <div>
                         <h1 class="text-lg md:text-xl font-bold text-gray-900 leading-tight" data-i18n="logo_text">سينسور</h1>
                         <p class="text-xs text-gray-500 -mt-1" data-i18n="logo_sub">للأبواب الفتوسيل الأوتوماتيك</p>
@@ -994,6 +1023,7 @@
                         </a>
                     </nav>
                     
+                    <button type="button" class="theme-toggle" aria-label="تفعيل الوضع الليلي" aria-pressed="false" title="تفعيل الوضع الليلي"><span class="theme-icon" aria-hidden="true">☾</span></button>
                     <!-- مبدل اللغة -->
                     <div class="flex items-center gap-1 border border-gray-200 rounded-full p-1 bg-gray-50" role="group" aria-label="تغيير اللغة">
                         <button id="lang-ar" class="lang-btn text-sm font-medium px-3 py-1 rounded-full transition active" aria-pressed="true">AR</button>
@@ -1002,7 +1032,8 @@
                 </div>
                 
                 <!-- زر القائمة للموبايل -->
-                <div class="md:hidden flex items-center">
+                <div class="md:hidden flex items-center gap-2">
+                    <button type="button" class="theme-toggle" aria-label="تفعيل الوضع الليلي" aria-pressed="false" title="تفعيل الوضع الليلي"><span class="theme-icon" aria-hidden="true">☾</span></button>
                     <button id="mobile-menu-btn" class="text-gray-700 hover:text-blue-600 focus:outline-none ml-2" aria-label="فتح القائمة" aria-expanded="false">
                         <i class="fas fa-bars text-2xl" aria-hidden="true"></i>
                     </button>
@@ -1476,11 +1507,7 @@
                     <div class="bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-gray-100">
                         <h3 class="text-2xl font-bold mb-6 text-gray-800" data-i18n="form_title">أرسل رسالة</h3>
                         
-                        <form id="contactForm" action="https://formspree.io/f/xrernlnv" method="POST" class="space-y-5" novalidate>
-                            <!-- حماية من البوتات -->
-                            <input type="text" name="_honey" style="display:none">
-                            <input type="hidden" name="_subject" value="طلب خدمة جديد من موقع سينسور">
-                            
+                        <form id="contactForm" action="/api/messages" method="POST" class="space-y-5">
                             <div>
                                 <label for="fullName" class="block text-sm font-medium text-gray-700 mb-1" data-i18n="form_name_label">الاسم الكامل</label>
                                 <input type="text" id="fullName" name="fullName" required data-i18n-placeholder="form_name_placeholder" placeholder="أدخل اسمك" 
@@ -1566,10 +1593,10 @@
                 <div>
                     <h4 class="text-white font-bold mb-4" data-i18n="footer_follow">تابعنا</h4>
                     <div class="flex gap-4 text-xl">
-                        <a href="https://www.facebook.com/SensorsAutoDoors" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition" aria-label="فيسبوك">
+                        <a href="https://www.facebook.com/SensorsAutoDoors" target="_blank" rel="noopener noreferrer" class="footer-social footer-social--facebook" aria-label="فيسبوك">
                             <i class="fab fa-facebook" aria-hidden="true"></i>
                         </a>
-                        <a href="https://wa.me/201000046215" target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition" aria-label="واتساب">
+                        <a href="https://wa.me/201000046215" target="_blank" rel="noopener noreferrer" class="footer-social footer-social--whatsapp" aria-label="واتساب">
                             <i class="fab fa-whatsapp" aria-hidden="true"></i>
                         </a>
                     </div>
@@ -2906,21 +2933,21 @@
                 formSuccess.style.display = 'none';
                 formError.style.display = 'none';
                 formLoading.style.display = 'block';
-                
+                const submitButton = contactForm.querySelector('[type=submit]');
+                submitButton.disabled = true;
+
                 const formData = new FormData(contactForm);
-                postMessageToApi({
-                    name: formData.get('fullName') || '',
-                    phone: formData.get('phone') || '',
-                    service: formData.get('service') || '',
-                    message: formData.get('message') || '',
-                    source: 'form'
-                });
-                
                 try {
                     const response = await fetch(contactForm.action, {
                         method: 'POST',
-                        body: formData,
-                        headers: { 'Accept': 'application/json' }
+                        body: JSON.stringify({
+                            name: formData.get('fullName') || '',
+                            phone: formData.get('phone') || '',
+                            service: formData.get('service') || '',
+                            message: formData.get('message') || '',
+                            source: 'form'
+                        }),
+                        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }
                     });
                     
                     if (response.ok) {
@@ -2939,6 +2966,7 @@
                     formSuccess.style.display = 'none';
                 } finally {
                     formLoading.style.display = 'none';
+                    submitButton.disabled = false;
                 }
             });
 

@@ -53,12 +53,15 @@ body {
 }
 
 .login-logo {
-    width: 84px;
-    height: 84px;
+    display: block;
+    width: 120px;
+    height: 120px;
+    padding: 9px;
     border-radius: 20px;
-    object-fit: cover;
+    object-fit: contain;
+    background: linear-gradient(145deg, #173451, #245477);
     margin: 0 auto 16px;
-    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+    box-shadow: 0 8px 20px rgba(23, 52, 81, 0.25);
 }
 
 .login-title { margin: 0 0 6px; font-size: 24px; font-weight: 800; }
@@ -119,8 +122,10 @@ body {
 .sidebar-logo {
     width: 46px;
     height: 46px;
+    padding: 3px;
     border-radius: 12px;
-    object-fit: cover;
+    object-fit: contain;
+    background: linear-gradient(145deg, #173451, #245477);
 }
 
 .sidebar-brand { color: white; font-weight: 800; font-size: 18px; }
