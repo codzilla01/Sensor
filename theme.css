@@ -1,0 +1,63 @@
+/* Night palette: deep navy surfaces with Sensor's blue and cyan accents. */
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #dbe5f1;
+    border-radius: 50%;
+    background: #f4f8fd;
+    color: #2857a5;
+    cursor: pointer;
+    transition: color .2s, background .2s, border-color .2s, transform .2s;
+}
+.theme-toggle:hover { transform: translateY(-2px); background: #e8f1ff; }
+.theme-icon { font-size: 23px; line-height: 1; }
+html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="dark"] body { background: #091422; color: #e2eaf5; }
+html[data-theme="dark"] #main-nav { background: rgba(9, 20, 34, .94); border-color: #253a50; }
+html[data-theme="dark"] .theme-toggle { background: #1b3049; border-color: #36506c; color: #fcd978; }
+html[data-theme="dark"] .theme-toggle:hover { background: #27445f; }
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .testimonial-card,
+html[data-theme="dark"] .product-card,
+html[data-theme="dark"] .modal-panel { background-color: #14263a; color: #e2eaf5; }
+html[data-theme="dark"] .bg-gray-50,
+html[data-theme="dark"] .bg-gray-100 { background-color: #1c3249; }
+html[data-theme="dark"] .bg-blue-50,
+html[data-theme="dark"] .bg-blue-100 { background-color: #203d60; }
+html[data-theme="dark"] .bg-green-100 { background-color: #164337; }
+html[data-theme="dark"] .bg-purple-100 { background-color: #3b3156; }
+html[data-theme="dark"] #services { background: linear-gradient(180deg, #0c192a, #102238); }
+html[data-theme="dark"] .text-gray-900,
+html[data-theme="dark"] .text-gray-800,
+html[data-theme="dark"] .text-gray-700 { color: #edf4fc; }
+html[data-theme="dark"] .text-gray-600,
+html[data-theme="dark"] .text-gray-500,
+html[data-theme="dark"] .text-gray-400 { color: #b5c6d8; }
+html[data-theme="dark"] .text-blue-700,
+html[data-theme="dark"] .text-blue-600 { color: #82b9ff; }
+html[data-theme="dark"] .text-green-600 { color: #78d9b5; }
+html[data-theme="dark"] .text-purple-600 { color: #d3b7fa; }
+html[data-theme="dark"] .border-gray-100,
+html[data-theme="dark"] .border-gray-200,
+html[data-theme="dark"] .border-gray-300,
+html[data-theme="dark"] .product-card { border-color: #304861; }
+html[data-theme="dark"] .product-card:hover { border-color: #5489c5; }
+html[data-theme="dark"] .service-card:hover { background: #253e5a; }
+html[data-theme="dark"] .chip { background: #1c3249; color: #dbe9f6; border-color: #38526d; }
+html[data-theme="dark"] .chip.active { background: linear-gradient(135deg, #0052d4, #4364f7); color: #fff; border-color: transparent; }
+html[data-theme="dark"] .input-field,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea { background-color: #102033; color: #edf4fc; border-color: #38526d; }
+html[data-theme="dark"] .input-field::placeholder { color: #9aaec4; }
+html[data-theme="dark"] .compare-table th { background: #203750; }
+html[data-theme="dark"] .compare-table th,
+html[data-theme="dark"] .compare-table td { border-color: #38526d; }
+html[data-theme="dark"] .compare-table td:first-child,
+html[data-theme="dark"] .compare-table th:first-child { color: #dceaf7; }
+html[data-theme="dark"] .lang-btn.active { color: #fff; }
+html[data-theme="dark"] #formSuccess { background-color: #123d32; border-color: #23614e; color: #a1e8c9; }
+html[data-theme="dark"] #formError { background-color: #4a252c; border-color: #81414b; color: #ffd0d6; }
