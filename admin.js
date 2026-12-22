@@ -1141,7 +1141,7 @@ async function renderSettings() {
                 <div></div>
                 <div>
                     <label class="field-label">كلمة المرور الجديدة</label>
-                    <input id="pw-new" type="password" class="field" autocomplete="new-password" placeholder="6 أحرف على الأقل">
+                    <input id="pw-new" type="password" class="field" autocomplete="new-password" placeholder="12 حرفًا على الأقل">
                 </div>
                 <div>
                     <label class="field-label">تأكيد كلمة المرور</label>
@@ -1195,12 +1195,13 @@ async function renderSettings() {
         const next = $('#pw-new').value;
         const confirmPw = $('#pw-confirm').value;
         if (!current || !next) { toast('أدخل كلمة المرور الحالية والجديدة', 'error'); return; }
-        if (next.length < 6) { toast('كلمة المرور الجديدة يجب أن تكون 6 أحرف على الأقل', 'error'); return; }
+        if (next.length < 12) { toast('كلمة المرور الجديدة يجب أن تكون 12 حرفًا على الأقل', 'error'); return; }
         if (next !== confirmPw) { toast('كلمتا المرور غير متطابقتين', 'error'); return; }
         try {
             setSaving(true);
             await api('/api/admin/settings?action=password', { method: 'POST', body: { current, next } });
-            toast('تم تغيير كلمة المرور بنجاح');
+            logout();
+            toast('تم تغيير كلمة المرور. سجّل الدخول مجددًا');
             $('#pw-current').value = '';
             $('#pw-new').value = '';
             $('#pw-confirm').value = '';

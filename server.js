@@ -106,6 +106,9 @@ function forbidden(res) {
 // ---------------------------------------------------------------- server
 
 const server = http.createServer(async (req, res) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     const url = req.url || '/';
     const pathname = url.split('?')[0];
     const query = {};
