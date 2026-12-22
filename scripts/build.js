@@ -7,7 +7,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const publicFiles = [
     'index.html', 'admin.html', 'admin.css', 'admin.js',
-    'theme.css', 'theme.js', 'mall.jpg', 'post.jpg', 'sensor_logo.jpg'
+    'theme.css', 'theme.js', 'logo-admin.js', 'mall.jpg', 'post.jpg', 'sensor_logo.jpg', 'sensor_logo.png'
 ];
 
 function build(output = path.join(root, 'public')) {
