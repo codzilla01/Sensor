@@ -5,3 +5,6 @@ uploads/
 *.log
 .testing/
 sensor-project.zip
+
+# Generated static build
+public/
